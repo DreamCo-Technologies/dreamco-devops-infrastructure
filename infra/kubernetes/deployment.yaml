@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dreamco-service
+  labels:
+    app: dreamco-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: dreamco-service
+  template:
+    metadata:
+      labels:
+        app: dreamco-service
+    spec:
+      containers:
+        - name: service
+          image: ghcr.io/dreamco-technologies/dreamco-service:REPLACE_WITH_IMMUTABLE_TAG
+          ports:
+            - name: http
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
