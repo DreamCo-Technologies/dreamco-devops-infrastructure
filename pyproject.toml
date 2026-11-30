@@ -1,0 +1,5 @@
+[project]
+name = "dreamco-devops-infrastructure"
+version = "0.1.0"
+description = "Infrastructure validation and safe deployment guardrails"
+requires-python = ">=3.10"

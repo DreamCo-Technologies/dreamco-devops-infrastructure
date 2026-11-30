@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "repository": "DreamCo-Technologies/dreamco-devops-infrastructure",
+  "capability_domain": "Infrastructure configuration validation and deployment guardrails",
+  "implementation_language": "python",
+  "version": "0.1.0",
+  "status": "foundation",
+  "buddy_integration": {
+    "discovery": "read-only manifest discovery",
+    "credentials": "none for local CI",
+    "execution_mode": "explicit opt-in; no production writes or autonomous actions"
+  }
+}
