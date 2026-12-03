@@ -8,7 +8,7 @@
   "readiness": "review_pending",
   "entrypoint": "src/dreamco_devops/policy.py",
   "capability_ids": [
-    "devops.python.release_guardrails"
+    "dreamco.devops_infrastructure"
   ],
   "planned_scope": "Terraform; Docker; Kubernetes; CI/CD; cloud infrastructure; deployment automation.",
   "implemented_capabilities": [
