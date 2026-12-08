@@ -27,7 +27,8 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           REPOSITORY: ${{ github.repository }}
-          DISPATCH_PAYLOAD: ${{ toJson(github.event.client_payload || {}) }}
+          # GitHub Actions expressions do not support || on objects.
+          DISPATCH_PAYLOAD: ${{ toJson(github.event.client_payload) }}
           RUN_ID: ${{ github.run_id }}
           SHA: ${{ github.sha }}
         run: |
